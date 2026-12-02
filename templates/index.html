@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Chattogram Street Fight 1v1 - রাউজান ও চট্টগ্রাম এরিনা</title>
+<meta name="theme-color" content="#b71c1c">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; user-select: none; }
+  body { background: #111827; color: #f9fafb; min-height: 100vh; overflow-x: hidden; }
+  .top-bar { background: linear-gradient(90deg, #7f1d1d, #b91c1c); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f59e0b; position: sticky; top: 0; z-index: 50; }
+  .brand { font-size: 16px; font-weight: 800; color: #fef08a; letter-spacing: 0.4px; }
+  .coin-pill { background: #1f2937; color: #fbbf24; border: 1px solid #f59e0b; padding: 5px 12px; border-radius: 20px; font-weight: 800; font-size: 13px; cursor: pointer; }
+  .container { max-width: 520px; margin: auto; padding: 12px; }
+  .card { background: #1f2937; border: 1px solid #374151; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+  .inp { width: 100%; padding: 11px; border-radius: 8px; border: 1px solid #4b5563; background: #111827; color: #fff; font-size: 14px; margin-top: 8px; outline: none; }
+  .btn { width: 100%; padding: 12px; border: none; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; margin-top: 10px; transition: 0.15s; }
+  .btn:active { transform: scale(0.97); }
+  .btn-red { background: linear-gradient(90deg, #dc2626, #b91c1c); color: #fff; }
+  .btn-gold { background: linear-gradient(90deg, #f59e0b, #d97706); color: #111827; }
+  .btn-green { background: linear-gradient(90deg, #16a34a, #15803d); color: #fff; }
+  .btn-blue { background: linear-gradient(90deg, #2563eb, #1d4ed8); color: #fff; }
+  .promo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .promo-box { padding: 10px; border-radius: 10px; text-decoration: none; color: #fff; font-size: 11.5px; display: block; border: 1px solid rgba(255,255,255,0.15); }
+  .promo-sm { background: linear-gradient(135deg, #065f46, #047857); }
+  .promo-ds { background: linear-gradient(135deg, #1e40af, #1d4ed8); }
+  .char-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .char-card { background: #111827; border: 2px solid #374151; border-radius: 10px; padding: 8px 6px; text-align: center; cursor: pointer; }
+  .char-card.selected { border-color: #f59e0b; background: #292524; box-shadow: 0 0 10px rgba(245,158,11,0.4); }
+  .char-avatar { width: 46px; height: 46px; border-radius: 50%; margin: 0 auto 5px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; border: 2px solid #fff; }
+  .stat-row { display: flex; align-items: center; gap: 6px; font-size: 11px; margin-top: 4px; }
+  .stat-bar { flex: 1; height: 7px; background: #374151; border-radius: 4px; overflow: hidden; }
+  .stat-fill { height: 100%; background: #f59e0b; }
+  .arena-wrap { position: relative; width: 100%; background: #000; border: 2px solid #f59e0b; border-radius: 12px; overflow: hidden; }
+  canvas { width: 100%; height: 260px; display: block; }
+  .hud { position: absolute; top: 8px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+  .hp-box { width: 42%; }
+  .hp-name { font-size: 11px; font-weight: 800; color: #fef08a; text-shadow: 1px 1px 2px #000; margin-bottom: 2px; }
+  .hp-bar { width: 100%; height: 12px; background: #7f1d1d; border: 1.5px solid #fff; border-radius: 6px; overflow: hidden; }
+  .hp-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #eab308); transition: width 0.15s; }
+  .ko-badge { background: #dc2626; color: #fff; font-weight: 900; font-size: 12px; padding: 3px 8px; border-radius: 6px; border: 1px solid #fff; }
+  .controls { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding: 6px; }
+  .dpad { display: flex; gap: 10px; }
+  .c-btn { width: 56px; height: 56px; border-radius: 50%; border: 2px solid #9ca3af; background: #374151; color: #fff; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; }
+  .c-btn:active { background: #f59e0b; color: #111; border-color: #fff; }
+  .act-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .atk-btn { padding: 12px 14px; border-radius: 12px; border: 2px solid #fff; font-weight: 900; font-size: 12px; color: #fff; cursor: pointer; touch-action: manipulation; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200; align-items: center; justify-content: center; padding: 14px; }
+  .modal-box { background: #1f2937; border: 1px solid #4b5563; width: 100%; max-width: 420px; border-radius: 14px; padding: 16px; max-height: 88vh; overflow-y: auto; }
+</style>
+</head>
+<body>
+<div id="authScreen" class="container" style="padding-top: 28px;">
+  <div style="text-align:center; margin-bottom:18px;">
+    <div style="font-size:38px;">🥊🐯</div>
+    <h1 style="color:#fbbf24; font-size:22px; margin-top:4px;">Chattogram Street Fight 1v1</h1>
+    <p style="color:#9ca3af; font-size:12.5px; margin-top:4px;">রাউজান ও চট্টগ্রাম এরিনা • আর্কেড ফাইটিং গেম</p>
+  </div>
+  <div class="card">
+    <h3 id="authTitle" style="color:#fef08a; margin-bottom:6px;">ফাইটার লগইন</h3>
+    <input id="authName" class="inp" placeholder="আপনার ফাইটার নাম (যেমন: Raozan Tiger)" style="display:none;">
+    <input id="authPhone" class="inp" type="tel" placeholder="মোবাইল নম্বর (১১ ডিজিট)">
+    <input id="authPin" class="inp" type="password" maxlength="6" placeholder="৪-৬ সংখ্যার গোপন PIN">
+    <button class="btn btn-gold" onclick="submitAuth()">গেমে প্রবেশ করুন ➔</button>
+    <p style="text-align:center; margin-top:14px; font-size:13px; color:#fbbf24; cursor:pointer;" onclick="toggleAuthMode()" id="authSwitch">নতুন ফাইটার অ্যাকাউন্ট খুলতে ক্লিক করুন</p>
+  </div>
+  <div class="promo-row">
+    <a href="https://shykatmart.com" target="_blank" class="promo-box promo-sm"><b>🛍️ ShykatMart.com</b><br>সেরা গ্যাজেট ও ফ্যাশন শপ</a>
+    <a href="https://diamondshopbd.com" target="_blank" class="promo-box promo-ds"><b>💎 DiamondShopBD.com</b><br>গেম টপ-আপ ২৪/৭</a>
+  </div>
+</div>
+<div id="lobbyScreen" style="display:none;">
+  <div class="top-bar">
+    <div class="brand">🐯 CTG Street Fight 1v1</div>
+    <div class="coin-pill" onclick="openModal('coinModal')">🪙 <span id="hdrCoins">0</span> Coins (+Buy)</div>
+  </div>
+
+  <div class="container">
+    <div class="promo-row">
+      <a href="https://shykatmart.com" target="_blank" class="promo-box promo-sm"><b>🛍️ ShykatMart.com</b><br>অফিসিয়াল অনলাইন শপ ➔</a>
+      <a href="https://diamondshopbd.com" target="_blank" class="promo-box promo-ds"><b>💎 DiamondShopBD.com</b><br>ইনস্ট্যান্ট গেম টপ-আপ ➔</a>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <b style="color:#fbbf24; font-size:15px;" id="profName">Fighter</b>
+          <div style="font-size:11px; color:#9ca3af;">ID: <span id="profId"></span> | মোট জয়: <span id="profWins">0</span> 🏆</div>
+        </div>
+        <button onclick="logout()" style="background:#374151; color:#f87171; border:none; padding:6px 10px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer;">Logout</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:800; font-size:14px; color:#fef08a;">🥋 আপনার ফাইটার সিলেক্ট করুন (Double Dragon Style)</div>
+      <div class="char-grid" id="charGrid"></div>
+
+      <div style="background:#111827; padding:10px; border-radius:10px; margin-top:10px; border:1px solid #374151;">
+        <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:#fbbf24;">
+          <span id="selCharName">Raozan Tiger</span>
+          <span id="selCharSpecial">Special: Karnafuli Uppercut</span>
+        </div>
+        <div class="stat-row"><span style="width:34px;">POW</span><div class="stat-bar"><div class="stat-fill" id="barPow" style="width:85%;"></div></div><span id="txtPow">85</span></div>
+        <div class="stat-row"><span style="width:34px;">SPD</span><div class="stat-bar"><div class="stat-fill" id="barSpd" style="width:80%; background:#22c55e;"></div></div><span id="txtSpd">80</span></div>
+        <div class="stat-row"><span style="width:34px;">DEF</span><div class="stat-bar"><div class="stat-fill" id="barDef" style="width:75%; background:#3b82f6;"></div></div><span id="txtDef">75</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-weight:800; font-size:14px; color:#fef08a; margin-bottom:8px;">🎮 ফাইটিং মোড সিলেক্ট করুন</div>
+      <button class="btn btn-gold" onclick="startOnlineSearch()">🌐 Online 1v1 Search (১ কয়েন = ২ টাকা)</button>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="btn btn-green" onclick="createOfflineRoom()">📶 Offline Wi-Fi Create (ফ্রি)</button>
+        <button class="btn btn-blue" onclick="openModal('joinModal')">🔗 Offline Wi-Fi Join (ফ্রি)</button>
+      </div>
+      <button class="btn" style="background:#374151; color:#fff;" onclick="startPracticeCPU()">🤖 Solo Practice (vs CPU - ফ্রি)</button>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:800; font-size:13px; color:#fef08a; margin-bottom:6px;">🎧 অফিসিয়াল সাপোর্ট ও কমিউনিটি</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <a href="https://t.me" target="_blank" style="background:#0284c7; color:#fff; padding:10px; border-radius:8px; text-align:center; text-decoration:none; font-weight:700; font-size:12px;">✈️ Telegram Support</a>
+        <a href="https://wa.me" target="_blank" style="background:#16a34a; color:#fff; padding:10px; border-radius:8px; text-align:center; text-decoration:none; font-weight:700; font-size:12px;">📞 WhatsApp Support</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="fightScreen" style="display:none;">
+  <div class="top-bar">
+    <div class="brand" id="arenaStatusTxt">🏟️ রাউজান ও কর্ণফুলী এরিনা</div>
+    <button onclick="exitFight()" style="background:#111827; color:#f87171; border:1px solid #f87171; padding:4px 10px; border-radius:8px; font-weight:800; font-size:12px; cursor:pointer;">Exit</button>
+  </div>
+
+  <div class="container">
+    <div id="roomBanner" style="display:none; background:#78350f; border:1px solid #f59e0b; color:#fef08a; padding:8px; border-radius:8px; text-align:center; font-size:13px; font-weight:800; margin-bottom:8px;"></div>
+
+    <div class="arena-wrap">
+      <div class="hud">
+        <div class="hp-box">
+          <div class="hp-name" id="p1HudName">P1</div>
+          <div class="hp-bar"><div class="hp-fill" id="p1HpBar" style="width:100%;"></div></div>
+        </div>
+        <div class="ko-badge">VS</div>
+        <div class="hp-box" style="text-align:right;">
+          <div class="hp-name" id="p2HudName">P2</div>
+          <div class="hp-bar"><div class="hp-fill" id="p2HpBar" style="width:100%; float:right;"></div></div>
+        </div>
+      </div>
+      <canvas id="gameCanvas" width="600" height="260"></canvas>
+    </div>
+
+    <div class="controls">
+      <div class="dpad">
+        <div class="c-btn" onmousedown="movePlayer(-28)" ontouchstart="movePlayer(-28)">◀</div>
+        <div class="c-btn" onmousedown="movePlayer(28)" ontouchstart="movePlayer(28)">▶</div>
+      </div>
+      <div class="act-btns">
+        <button class="atk-btn" style="background:#dc2626;" onclick="doAttack('punch')">👊 PUNCH</button>
+        <button class="atk-btn" style="background:#ea580c;" onclick="doAttack('kick')">🦵 KICK</button>
+        <button class="atk-btn" style="background:#2563eb;" onclick="doAttack('block')">🛡️ BLOCK</button>
+        <button class="atk-btn" style="background:linear-gradient(45deg,#eab308,#dc2626);" onclick="doAttack('special')">🔥 SPECIAL</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="coinModal" class="modal"><div class="modal-box">
+  <h3 style="color:#fbbf24; margin-bottom:6px;">🪙 কয়েন কিনুন (১ কয়েন = ২ টাকা)</h3>
+  <p style="font-size:12px; color:#d1d5db; margin-bottom:8px;">অনলাইন 1v1 ম্যাচ খেলতে প্রতি ম্যাচে ১ কয়েন (২ টাকা) লাগবে। Offline Wi-Fi মোড সম্পূর্ণ ফ্রি!</p>
+  <select id="payMethod" class="inp" onchange="updatePayInfo()">
+    <option value="bKash Merchant">bKash Merchant (01609471814)</option>
+    <option value="Nagad Personal">Nagad Personal (01871152122)</option>
+    <option value="Rocket Personal">Rocket Personal (01607518848 +6)</option>
+  </select>
+  <div id="payInfoBox" style="background:#064e3b; color:#a7f3d0; padding:10px; border-radius:8px; margin-top:8px; font-size:12.5px; font-weight:700;"></div>
+  <select id="coinQty" class="inp">
+    <option value="5">৫ কয়েন — ১০ টাকা</option>
+    <option value="10">১০ কয়েন — ২০ টাকা</option>
+    <option value="25">২৫ কয়েন — ৫০ টাকা</option>
+    <option value="50">৫০ কয়েন — ১০০ টাকা</option>
+    <option value="100">১০০ কয়েন — ২০০ টাকা</option>
+  </select>
+  <input id="payTrx" class="inp" placeholder="পেমেন্টের Transaction ID (TrxID) লিখুন">
+  <button class="btn btn-gold" onclick="submitCoinOrder()">কয়েন অর্ডার সাবমিট করুন</button>
+  <button class="btn" style="background:#374151; color:#fff;" onclick="closeModal('coinModal')">বন্ধ করুন</button>
+</div></div>
+
+<div id="joinModal" class="modal"><div class="modal-box">
+  <h3 style="color:#fbbf24; margin-bottom:6px;">🔗 Offline Wi-Fi বন্ধুদের রুমে জয়েন করুন</h3>
+  <p style="font-size:12px; color:#d1d5db;">আপনার বন্ধুর স্ক্রিনে দেখানো ৪ ডিজিটের রুম কোডটি লিখুন (সম্পূর্ণ ফ্রি):</p>
+  <input id="joinCodeInp" class="inp" type="tel" maxlength="4" placeholder="৪ ডিজিটের রুম কোড">
+  <button class="btn btn-green" onclick="joinOfflineRoom()">ফাইটে জয়েন করুন ➔</button>
+  <button class="btn" style="background:#374151; color:#fff;" onclick="closeModal('joinModal')">বন্ধ করুন</button>
+</div></div>
+<script>
+const CHARACTERS = [
+  { id: "Raozan_Tiger", name: "Raozan Tiger", icon: "🐯", color: "#dc2626", pow: 88, spd: 85, def: 80, special: "Raozan Roar Uppercut" },
+  { id: "Karnaphuli_Dragon", name: "Karnaphuli Dragon", icon: "🐉", color: "#2563eb", pow: 85, spd: 88, def: 78, special: "River Dragon Kick" },
+  { id: "Chattala_Master", name: "Chattala Master", icon: "🥋", color: "#d97706", pow: 95, spd: 72, def: 90, special: "Mezban Heavy Slam" },
+  { id: "Pahartali_Ninja", name: "Pahartali Ninja", icon: "🥷", color: "#7c3aed", pow: 75, spd: 98, def: 70, special: "Shadow Hill Dash" },
+  { id: "Port_Crusher", name: "Port Crusher", icon: "🦍", color: "#059669", pow: 98, spd: 60, def: 95, special: "Container Smash" },
+  { id: "Patenga_Storm", name: "Patenga Storm", icon: "⚡", color: "#db2777", pow: 82, spd: 92, def: 76, special: "Sea Breeze Combo" }
+];
+
+let authMode = 'login';
+let playerId = localStorage.getItem('ctg_pid') || '';
+let playerData = null;
+let selectedChar = CHARACTERS[0];
+let gameMode = 'cpu';
+let roomCode = '';
+let myRole = 'host';
+let syncTimer = null;
+
+let p1 = { x: 110, hp: 100, act: 'idle', char: CHARACTERS[0] };
+let p2 = { x: 470, hp: 100, act: 'idle', char: CHARACTERS[1] };
+
+function toggleAuthMode() {
+  authMode = authMode === 'login' ? 'register' : 'login';
+  document.getElementById('authTitle').innerText = authMode === 'login' ? 'ফাইটার লগইন' : 'নতুন ফাইটার অ্যাকাউন্ট';
+  document.getElementById('authName').style.display = authMode === 'register' ? 'block' : 'none';
+  document.getElementById('authSwitch').innerText = authMode === 'login' ? 'নতুন ফাইটার অ্যাকাউন্ট খুলতে ক্লিক করুন' : 'আগে থেকেই অ্যাকাউন্ট আছে? লগইন করুন';
+}
+
+async function submitAuth() {
+  const res = await fetch('/api/auth', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      mode: authMode,
+      name: document.getElementById('authName').value,
+      phone: document.getElementById('authPhone').value,
+      pin: document.getElementById('authPin').value
+    })
+  });
+  const d = await res.json();
+  if (!d.ok) return alert(d.msg);
+  localStorage.setItem('ctg_pid', d.player_id);
+  playerId = d.player_id;
+  initLobby();
+}
+
+async function initLobby() {
+  if (!playerId) return;
+  const res = await fetch(`/api/profile/${playerId}`);
+  const d = await res.json();
+  if (!d.ok) return logout();
+  playerData = d.player;
+  document.getElementById('authScreen').style.display = 'none';
+  document.getElementById('fightScreen').style.display = 'none';
+  document.getElementById('lobbyScreen').style.display = 'block';
+  document.getElementById('hdrCoins').innerText = playerData.coins;
+  document.getElementById('profName').innerText = playerData.name;
+  document.getElementById('profId').innerText = playerData.id;
+  document.getElementById('profWins').innerText = playerData.wins;
+  renderCharGrid();
+  updatePayInfo();
+}
+function renderCharGrid() {
+  document.getElementById('charGrid').innerHTML = CHARACTERS.map(ch => `
+    <div class="char-card ${ch.id === selectedChar.id ? 'selected' : ''}" onclick="selectChar('${ch.id}')">
+      <div class="char-avatar" style="background:${ch.color};">${ch.icon}</div>
+      <div style="font-size:11px; font-weight:800; color:#fff;">${ch.name}</div>
+    </div>
+  `).join('');
+  selectChar(selectedChar.id);
+}
+
+function selectChar(cid) {
+  const ch = CHARACTERS.find(x => x.id === cid) || CHARACTERS[0];
+  selectedChar = ch;
+  document.querySelectorAll('.char-card').forEach(el => el.classList.remove('selected'));
+  document.getElementById('selCharName').innerText = ch.icon + ' ' + ch.name;
+  document.getElementById('selCharSpecial').innerText = 'Special: ' + ch.special;
+  document.getElementById('barPow').style.width = ch.pow + '%';
+  document.getElementById('txtPow').innerText = ch.pow;
+  document.getElementById('barSpd').style.width = ch.spd + '%';
+  document.getElementById('txtSpd').innerText = ch.spd;
+  document.getElementById('barDef').style.width = ch.def + '%';
+  document.getElementById('txtDef').innerText = ch.def;
+  const idx = CHARACTERS.findIndex(x => x.id === cid);
+  const cards = document.querySelectorAll('.char-card');
+  if (cards[idx]) cards[idx].classList.add('selected');
+}
+
+function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+function updatePayInfo() {
+  const m = document.getElementById('payMethod').value;
+  const map = {
+    "bKash Merchant": "bKash Merchant (Payment): 01609471814 (প্রতি কয়েন ২ টাকা)",
+    "Nagad Personal": "Nagad Personal (Send Money): 01871152122 (প্রতি কয়েন ২ টাকা)",
+    "Rocket Personal": "Rocket Personal (Send Money): 01607518848 (+6) (প্রতি কয়েন ২ টাকা)"
+  };
+  document.getElementById('payInfoBox').innerText = map[m];
+}
+
+async function submitCoinOrder() {
+  const coins = document.getElementById('coinQty').value;
+  const trx = document.getElementById('payTrx').value;
+  const res = await fetch('/api/buy_coins', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      player_id: playerId,
+      method: document.getElementById('payMethod').value,
+      coins: coins,
+      trx_id: trx
+    })
+  });
+  const d = await res.json();
+  alert(d.msg);
+  if (d.ok) {
+    document.getElementById('payTrx').value = '';
+    closeModal('coinModal');
+  }
+}
+async function startOnlineSearch() {
+  const res = await fetch('/api/room', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ action: 'auto_match', player_id: playerId, char: selectedChar.id, is_online: true })
+  });
+  const d = await res.json();
+  if (!d.ok) return alert(d.msg);
+  gameMode = 'online';
+  roomCode = d.room_code;
+  myRole = d.role;
+  enterArena(myRole === 'host' ? '🔍 অনলাইন প্রতিপক্ষ খোঁজা হচ্ছে... (১ কয়েন কাটা হয়েছে)' : '🔥 অনলাইন ম্যাচ পাওয়া গেছে! FIGHT!');
+}
+
+async function createOfflineRoom() {
+  const res = await fetch('/api/room', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ action: 'create', player_id: playerId, char: selectedChar.id, is_online: false })
+  });
+  const d = await res.json();
+  if (!d.ok) return alert(d.msg);
+  gameMode = 'offline';
+  roomCode = d.room_code;
+  myRole = 'host';
+  enterArena(`📶 Offline Wi-Fi রুম কোড: ${roomCode} (বন্ধুকে এই কোড দিয়ে জয়েন করতে বলুন - ফ্রি)`);
+}
+
+async function joinOfflineRoom() {
+  const code = document.getElementById('joinCodeInp').value.trim();
+  if (code.length < 4) return alert("৪ ডিজিটের রুম কোড দিন!");
+  const res = await fetch('/api/room', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ action: 'join', player_id: playerId, char: selectedChar.id, room_code: code, is_online: false })
+  });
+  const d = await res.json();
+  if (!d.ok) return alert(d.msg);
+  closeModal('joinModal');
+  gameMode = 'offline';
+  roomCode = d.room_code;
+  myRole = 'guest';
+  enterArena(`📶 রুম ${roomCode}-এ জয়েন হয়েছে! FIGHT!`);
+}
+
+function startPracticeCPU() {
+  gameMode = 'cpu';
+  myRole = 'host';
+  const cpuChar = CHARACTERS.find(c => c.id !== selectedChar.id) || CHARACTERS[1];
+  p1 = { x: 110, hp: 100, act: 'idle', char: selectedChar };
+  p2 = { x: 470, hp: 100, act: 'idle', char: cpuChar };
+  enterArena('🤖 Solo Practice vs CPU (ফ্রি ট্রেনিং)');
+}
+function enterArena(bannerTxt) {
+  document.getElementById('lobbyScreen').style.display = 'none';
+  document.getElementById('fightScreen').style.display = 'block';
+  const b = document.getElementById('roomBanner');
+  b.style.display = 'block';
+  b.innerText = bannerTxt;
+
+  if (gameMode !== 'cpu') {
+    p1 = { x: 110, hp: 100, act: 'idle', char: selectedChar };
+    p2 = { x: 470, hp: 100, act: 'idle', char: CHARACTERS[1] };
+    syncLoop();
+  } else {
+    cpuLoop();
+  }
+  drawArena();
+}
+
+function movePlayer(dx) {
+  const me = myRole === 'host' ? p1 : p2;
+  const spdBonus = Math.round(me.char.spd / 40);
+  me.x = Math.max(40, Math.min(550, me.x + (dx > 0 ? dx + spdBonus : dx - spdBonus)));
+  me.act = 'walk';
+  drawArena();
+  setTimeout(() => { me.act = 'idle'; drawArena(); }, 180);
+  if (gameMode !== 'cpu') sendSync(0);
+}
+
+function doAttack(type) {
+  const me = myRole === 'host' ? p1 : p2;
+  const opp = myRole === 'host' ? p2 : p1;
+  me.act = type;
+  let dmg = 0;
+  const dist = Math.abs(me.x - opp.x);
+  if (type !== 'block' && dist <= 95) {
+    const baseDmg = type === 'punch' ? 8 : (type === 'kick' ? 12 : 22);
+    const powFactor = me.char.pow / 80;
+    const defFactor = opp.act === 'block' ? 0.25 : (80 / opp.char.def);
+    dmg = Math.max(2, Math.round(baseDmg * powFactor * defFactor));
+    opp.hp = Math.max(0, opp.hp - dmg);
+  }
+  drawArena();
+  setTimeout(() => { me.act = 'idle'; drawArena(); }, 250);
+  if (gameMode !== 'cpu') {
+    sendSync(dmg);
+  } else {
+    checkWinner();
+  }
+}
+
+async function sendSync(dmg) {
+  const me = myRole === 'host' ? p1 : p2;
+  const res = await fetch('/api/room', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ action: 'sync', room_code: roomCode, role: myRole, x: me.x, act: me.act, dmg: dmg })
+  });
+  const d = await res.json();
+  if (d.ok && d.state) {
+    const st = d.state;
+    p1.x = st.host_x; p1.hp = st.host_hp; p1.act = st.host_action;
+    p1.char = CHARACTERS.find(c => c.id === st.host_char) || CHARACTERS[0];
+    p2.x = st.guest_x; p2.hp = st.guest_hp; p2.act = st.guest_action;
+    p2.char = CHARACTERS.find(c => c.id === st.guest_char) || CHARACTERS[1];
+    if (st.status === 'fighting') {
+      document.getElementById('roomBanner').innerText = `🔥 LIVE FIGHT (Room: ${roomCode})`;
+    }
+    drawArena();
+    checkWinner();
+  }
+}
+
+function syncLoop() {
+  if (syncTimer) clearInterval(syncTimer);
+  syncTimer = setInterval(() => {
+    if (document.getElementById('fightScreen').style.display === 'block') {
+      sendSync(0);
+    }
+  }, 650);
+}
+
+function cpuLoop() {
+  if (syncTimer) clearInterval(syncTimer);
+  syncTimer = setInterval(() => {
+    if (document.getElementById('fightScreen').style.display !== 'block') return;
+    const dist = p2.x - p1.x;
+    if (Math.abs(dist) > 85) {
+      p2.x += dist > 0 ? -24 : 24;
+      p2.act = 'walk';
+    } else {
+      const moves = ['punch', 'kick', 'block', 'special'];
+      const mv = moves[Math.floor(Math.random() * moves.length)];
+      p2.act = mv;
+      if (mv !== 'block') {
+        const raw = mv === 'punch' ? 6 : (mv === 'kick' ? 10 : 16);
+        const dmg = p1.act === 'block' ? 2 : raw;
+        p1.hp = Math.max(0, p1.hp - dmg);
+      }
+    }
+    drawArena();
+    checkWinner();
+    setTimeout(() => { p2.act = 'idle'; drawArena(); }, 250);
+  }, 900);
+}
+function drawArena() {
+  const cv = document.getElementById('gameCanvas');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+
+  // ১. আকাশ (সন্ধ্যার লালচে-সোনালী চট্টগ্রাম আকাশ)
+  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.6);
+  sky.addColorStop(0, '#1e1b4b');
+  sky.addColorStop(0.5, '#991b1b');
+  sky.addColorStop(1, '#f59e0b');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
+
+  // ২. রাউজানের সবুজ পাহাড়
+  ctx.fillStyle = '#064e3b';
+  ctx.beginPath();
+  ctx.moveTo(0, 145);
+  ctx.quadraticCurveTo(90, 75, 190, 145);
+  ctx.quadraticCurveTo(310, 65, 430, 145);
+  ctx.quadraticCurveTo(520, 85, 600, 145);
+  ctx.lineTo(600, 165);
+  ctx.lineTo(0, 165);
+  ctx.fill();
+
+  // ৩. কর্ণফুলী নদী ও শাহ আমানত ব্রিজের পিলার
+  ctx.fillStyle = '#0284c7';
+  ctx.fillRect(0, 145, W, 24);
+  ctx.strokeStyle = '#fbbf24';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(0, 138);
+  ctx.lineTo(W, 138);
+  ctx.stroke();
+  for (let bx = 80; bx < W; bx += 140) {
+    ctx.fillStyle = '#fef08a';
+    ctx.fillRect(bx - 4, 108, 8, 42);
+    ctx.beginPath();
+    ctx.moveTo(bx, 110); ctx.lineTo(bx - 45, 138);
+    ctx.moveTo(bx, 110); ctx.lineTo(bx + 45, 138);
+    ctx.stroke();
+  }
+
+  // ৪. চট্টগ্রামের রাজপথ ও রিকশা আর্ট বর্ডার
+  ctx.fillStyle = '#1f2937';
+  ctx.fillRect(0, 169, W, H - 169);
+  ctx.fillStyle = '#dc2626';
+  ctx.fillRect(0, 169, W, 6);
+  ctx.fillStyle = '#16a34a';
+  ctx.fillRect(0, 175, W, 4);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.18)';
+  ctx.font = 'bold 13px sans-serif';
+  ctx.fillText('RAOZAN & KARNAFULI ARENA - CHATTOGRAM', 155, 200);
+
+  // HUD আপডেট
+  document.getElementById('p1HudName').innerText = p1.char.icon + ' ' + p1.char.name;
+  document.getElementById('p2HudName').innerText = p2.char.name + ' ' + p2.char.icon;
+  document.getElementById('p1HpBar').style.width = p1.hp + '%';
+  document.getElementById('p2HpBar').style.width = p2.hp + '%';
+
+  drawFighter(ctx, p1, true);
+  drawFighter(ctx, p2, false);
+}
+
+function drawFighter(ctx, f, isLeft) {
+  const x = f.x;
+  const y = 215;
+
+  // ছায়া
+  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.beginPath();
+  ctx.ellipse(x, y + 32, 24, 7, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // শরীর (Double Dragon স্টাইল আর্কেড ফাইটার)
+  ctx.fillStyle = f.char.color;
+  ctx.fillRect(x - 16, y - 35, 32, 42);
+
+  // মাথা ও হেডব্যান্ড
+  ctx.fillStyle = '#fde68a';
+  ctx.beginPath();
+  ctx.arc(x, y - 48, 13, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#dc2626';
+  ctx.fillRect(x - 13, y - 54, 26, 5);
+
+  // পা
+  ctx.fillStyle = '#111827';
+  ctx.fillRect(x - 14, y + 7, 11, 24);
+  ctx.fillRect(x + 3, y + 7, 11, 24);
+
+  // অ্যাটাক ও স্পেশাল পাওয়ার ইফেক্ট
+  const dir = isLeft ? 1 : -1;
+  if (f.act === 'punch') {
+    ctx.fillStyle = '#fef08a';
+    ctx.fillRect(x + (dir * 16), y - 28, dir * 28, 10);
+  } else if (f.act === 'kick') {
+    ctx.fillStyle = '#fb923c';
+    ctx.fillRect(x + (dir * 14), y - 5, dir * 34, 12);
+  } else if (f.act === 'block') {
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(x - 22, y - 62, 44, 96);
+  } else if (f.act === 'special') {
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath();
+    ctx.arc(x + (dir * 45), y - 20, 22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#dc2626';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('🔥 POWER!', x - 24, y - 68);
+  }
+}
+
+async function checkWinner() {
+  if (p1.hp <= 0 || p2.hp <= 0) {
+    if (syncTimer) clearInterval(syncTimer);
+    const iWon = (myRole === 'host' && p2.hp <= 0) || (myRole === 'guest' && p1.hp <= 0);
+    if (iWon) {
+      await fetch('/api/room', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ action: 'win', player_id: playerId })
+      });
+      alert("🏆 K.O.! অভিনন্দন! আপনি চট্টগ্রাম এরিনা চ্যাম্পিয়ন হয়েছেন!");
+    } else {
+      alert("💀 K.O.! আপনি হেরে গেছেন! আবার চেষ্টা করুন।");
+    }
+    exitFight();
+  }
+}
+
+function exitFight() {
+  if (syncTimer) clearInterval(syncTimer);
+  initLobby();
+}
+
+function logout() {
+  localStorage.removeItem('ctg_pid');
+  location.reload();
+}
+
+if (playerId) initLobby();
+</script>
+</body>
+</html>
