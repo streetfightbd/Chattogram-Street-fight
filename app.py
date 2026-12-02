@@ -5,7 +5,7 @@ from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 
 BOT_TOKEN = "9069664425:AAEVbB6fBYYJt8BMSfEnW_zixo680louEDc"
 ADMIN_ID = 7086003511
-GAME_URL = "https://onrender.com"
+GAME_URL = "https://chattogram-street-fight.onrender.com"
 
 bot = telebot.TeleBot(BOT_TOKEN)
 app = Flask(__name__)
